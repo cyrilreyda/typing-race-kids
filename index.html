@@ -2466,7 +2466,7 @@ function finish(){
   const now = performance.now();
   race.phase = 'done';
   if(race.duel) window.Duel.finish();
-  if(race.klass){ window.Klass.finish(); race.place = klassPlace(true); }
+  if(race.klass){ window.Klass.finish({ errors:race.errors }); race.place = klassPlace(true); }
   carMe.classList.remove('moving');
   showNextKey(undefined);
   const len = race.text.length;
